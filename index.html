@@ -145,13 +145,16 @@ main .hint{font-size:14px;color:var(--mute);margin:12px 0 0}
   const board = document.getElementById('board');
   const $ = id => document.getElementById(id);
   const tiles = [];
+  const MONTHS = ['Jan', 'Feb', 'Mar'];
   for (let t = 0; t < N; t++) {
     const b = document.createElement('button');
     b.className = 'tile' + (t === HOLE ? ' hole' : '');
     const r = Math.floor(t / C), c = t % C;
     b.style.backgroundPosition = `${c * 25}% ${r * 50}%`;
-    b.innerHTML = `<span class="n">${t + 1}</span>`;
-    b.setAttribute('aria-label', 'Block ' + (t + 1));
+    // Label each block with a date that hides its home position: month = row, day = column (top left is Jan 1).
+    const label = MONTHS[r] + ' ' + (c + 1);
+    b.innerHTML = `<span class="n">${label}</span>`;
+    b.setAttribute('aria-label', label);
     if (t === HOLE) b.tabIndex = -1;
     b.addEventListener('click', () => clickTile(t));
     board.insertBefore(b, board.firstChild);
