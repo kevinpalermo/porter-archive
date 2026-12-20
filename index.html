@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Porter secure archive</title>
+<meta name="claude:search" content="A fictional photographer's password-protected photo drive showing one fragmented image file. After entering the password, the visitor reassembles the photograph in a 3 by 5 sliding tile puzzle to decrypt it. Dark vault interface with a darkroom red accent. Also known as a fifteen puzzle, slide puzzle or escape room prop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#121315;--panel:#1b1d21;--line:#2b2e34;--ink:#eceae6;--mute:#9a9ca3;--red:#e2372b;--ok:#7fd1a8}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+header{display:flex;align-items:center;gap:14px;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);background:#0d0e10;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font:700 18px Sora,sans-serif;letter-spacing:-.01em}
+.logo svg{flex:none}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:block}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px}
+.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#e2372b,#6b1b16);display:grid;place-items:center;font:700 13px Sora,sans-serif}
+.who small{display:block;color:var(--mute);font-size:13px;line-height:1.2}
+main{padding:22px max(4vw,16px) 48px;max-width:1040px;margin:0 auto}
+.crumbs{font-size:14px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap}
+.crumbs b{color:var(--ink);font-weight:500}
+h1{font:700 clamp(30px,4.4vw,46px)/1.05 Sora,sans-serif;margin:10px 0 6px;letter-spacing:-.02em}
+.lede{color:var(--mute);margin:0 0 20px;max-width:62ch}
+.lede strong{color:#ffb3ab;font-weight:600}
+.frame{background:#08090a;border:1px solid var(--line);border-radius:14px;padding:clamp(8px,1.6vw,16px);box-shadow:0 30px 60px -30px #000}
+.board{position:relative;width:100%;aspect-ratio:5/3;background:repeating-linear-gradient(45deg,#16171a 0 10px,#111214 10px 20px);border-radius:6px;overflow:hidden;touch-action:manipulation}
+.tile{position:absolute;width:20%;height:33.3333%;padding:0;border:0;background-repeat:no-repeat;background-size:500% 300%;cursor:pointer;transition:transform .16s ease;box-shadow:inset 0 0 0 1px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.08)}
+.tile:disabled{cursor:default}
+.tile .n{position:absolute;left:6px;top:4px;font:600 13px Inter,sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.9}
+.tile.hole{opacity:0;pointer-events:none;transition:opacity .6s}
+.board.solved{background:var(--photo) 0 0/100% 100% no-repeat}
+.solved .tile{opacity:0;transition:opacity .8s}
+.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);transition:opacity .6s}
+.solved .scan{opacity:0}
+.win{display:none;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:14px;padding:12px 16px;border:1px solid #3c4a42;border-radius:10px;background:#16211b}
+.solved-page .win{display:flex}
+.win b{font:700 18px Sora,sans-serif;color:var(--ok)}
+.win span{font-size:14px;color:var(--ink)}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{min-height:44px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:500}
+.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
+.btn:hover{filter:brightness(1.15)}
+[hidden]{display:none!important}
+.lock{max-width:460px;margin:clamp(24px,8vh,90px) auto 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 24px;box-shadow:0 30px 60px -30px #000}
+.lock svg{display:block;margin-bottom:14px}
+.lock h1{font-size:clamp(28px,4vw,36px)}
+.lock p{color:var(--mute);margin:0 0 18px}
+.lock label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
+.lock .row{display:flex;gap:10px;flex-wrap:wrap}
+.lock input{flex:1 1 200px;min-height:46px;font:16px Inter,sans-serif;color:var(--ink);background:#0d0e10;border:1px solid var(--line);border-radius:9px;padding:0 14px}
+.lock input:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}
+.lock .err{color:#ff8a80;font-size:14px;margin:10px 0 0;min-height:1.4em}
+.prog{margin-top:18px;font-size:13px;color:var(--mute)}
+.prog .bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
+.prog .bar b{display:block;height:100%;background:var(--red);transition:width .2s}
+.solved-page .prog .bar b{background:var(--ok)}
+main .hint{font-size:14px;color:var(--mute);margin:12px 0 0}
+@media(max-width:760px){.who small{display:none}}
+@media(prefers-reduced-motion:reduce){.tile,.tile.hole,.scan{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="7" width="24" height="17" rx="3" fill="none" stroke="#e2372b" stroke-width="2"/><circle cx="14" cy="15.5" r="5" fill="none" stroke="#eceae6" stroke-width="2"/><rect x="9" y="3" width="10" height="5" rx="1.5" fill="#e2372b"/></svg>Porter Archive</div>
+  <span class="chip"><i></i>End-to-end encrypted</span>
+  <div class="who"><div><span>Patrick Porter</span><small>Owner · Photographer</small></div><div class="av">PP</div></div>
+</header>
+<main>
+  <form class="lock" id="lock" autocomplete="off">
+    <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5" fill="none" stroke="#e2372b" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#eceae6" stroke-width="1.8"/><circle cx="12" cy="15.5" r="1.6" fill="#eceae6"/></svg>
+    <h1>This vault is locked</h1>
+    <p>Enter the password to open Patrick Porter's archive.</p>
+    <label for="pw">Password</label>
+    <div class="row">
+      <input type="password" id="pw" name="pw" autocapitalize="off" spellcheck="false" required>
+      <button class="btn pri" id="go">Unlock</button>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+  <section id="puzzle" hidden>
+    <div class="crumbs">Vault <span>/</span> New York <span>/</span> <b>IMG_0417.RAW</b></div>
+    <h1 id="title">This file is fragmented</h1>
+    <p class="lede" id="lede">The archive stored <strong>IMG_0417.RAW</strong> in 15 encrypted blocks, and they're out of order. Slide the blocks back into place to rebuild the photograph and unlock it.</p>
+        <div class="frame">
+          <div class="board" id="board" role="group" aria-label="Sliding puzzle, 3 rows by 5 columns">
+            <div class="scan"></div>
+          </div>
+        </div>
+        <div class="win"><b>Decrypted</b><span id="winmsg">IMG_0417.RAW restored · access granted</span></div>
+        <div class="ctrl">
+          <button class="btn pri" id="shuffle">Scramble again</button>
+          <button class="btn" id="undo">Undo</button>
+        </div>
+        <div class="prog">Blocks in place: <span id="inplace">0</span> / 15<div class="bar"><b id="pbar"></b></div></div>
+        <p class="hint">Click a block next to the gap, or use the arrow keys. Clicking further along the same row or column slides the whole line.</p>
+  </section>
+</main>
+
+<script>
+{
+  // ---- The photograph is stored in vault.bin: a copy with its 15 panels shuffled and flipped, encrypted with
+  // AES-256-GCM using a key derived from the password (PBKDF2-SHA256, 250,000 rounds). Layout: salt(16) | iv(12) | ciphertext+tag.
+  // Only the right password decrypts it; the page then puts the panels back on a canvas.
+  // SLOT[t] = where panel t sits in the scrambled image; FLIP[t]: 1 = mirrored, 2 = upside down, 3 = both.
+  const VAULT = 'vault.bin?v=1', SZ = 400;
+  let vaultBytes = null;
+  async function decrypt(pw) {
+    if (!vaultBytes) { const r = await fetch(VAULT); if (!r.ok) throw new Error('fetch'); vaultBytes = new Uint8Array(await r.arrayBuffer()); }
+    const salt = vaultBytes.slice(0, 16), iv = vaultBytes.slice(16, 28), data = vaultBytes.slice(28);
+    const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(pw), 'PBKDF2', false, ['deriveKey']);
+    const key = await crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 250000, hash: 'SHA-256' }, base, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, data);   // throws on a wrong password
+    return URL.createObjectURL(new Blob([plain], { type: 'image/webp' }));
+  }
+  const SLOT = [4,0,8,2,10,13,12,1,9,14,11,3,7,5,6];
+  const FLIP = [1,2,1,1,3,2,2,3,3,3,3,1,3,1,2];
+  const assemble = src => new Promise((ok, fail) => {
+    const img = new Image();
+    img.onload = () => {
+      const cv = document.createElement('canvas'); cv.width = SZ * 5; cv.height = SZ * 3;
+      const g = cv.getContext('2d');
+      for (let t = 0; t < 15; t++) {
+        const s = SLOT[t], f = FLIP[t];
+        g.save();
+        g.translate((t % 5) * SZ + (f & 1 ? SZ : 0), Math.floor(t / 5) * SZ + (f & 2 ? SZ : 0));
+        g.scale(f & 1 ? -1 : 1, f & 2 ? -1 : 1);
+        g.drawImage(img, (s % 5) * SZ, Math.floor(s / 5) * SZ, SZ, SZ, 0, 0, SZ, SZ);
+        g.restore();
+      }
+      cv.toBlob(b => b ? ok(URL.createObjectURL(b)) : fail(), 'image/jpeg', 0.92);
+    };
+    img.onerror = fail;
+    img.src = src;
+  });
+
+
+  // ---- Puzzle ----
+  const R = 3, C = 5, N = R * C, HOLE = N - 1;
+  const board = document.getElementById('board');
+  const $ = id => document.getElementById(id);
+  const tiles = [];
+  for (let t = 0; t < N; t++) {
+    const b = document.createElement('button');
+    b.className = 'tile' + (t === HOLE ? ' hole' : '');
+    const r = Math.floor(t / C), c = t % C;
+    b.style.backgroundPosition = `${c * 25}% ${r * 50}%`;
+    b.innerHTML = `<span class="n">${t + 1}</span>`;
+    b.setAttribute('aria-label', 'Block ' + (t + 1));
+    if (t === HOLE) b.tabIndex = -1;
+    b.addEventListener('click', () => clickTile(t));
+    board.insertBefore(b, board.firstChild);
+    tiles.push(b);
+  }
+
+  // ---- Password screen ----
+  $('lock').addEventListener('submit', async e => {
+    e.preventDefault();
+    const pw = $('pw').value.trim().toLowerCase();
+    if (!pw) return;
+    $('go').disabled = true; $('err').textContent = 'Checking…';
+    try {
+      const url = await assemble(await decrypt(pw));
+      board.style.setProperty('--photo', `url("${url}")`);
+      tiles.forEach(b => { b.style.backgroundImage = `url("${url}")`; });
+      $('pw').value = '';
+      $('lock').hidden = true; $('puzzle').hidden = false;
+    } catch (x) {
+      $('err').textContent = x && x.message === 'fetch' ? 'The vault could not be reached. Check your connection and try again.' : 'Incorrect password.';
+      $('pw').select();
+    }
+    $('go').disabled = false;
+  });
+  $('pw').focus();
+
+  let st;
+  const LEDE = $('lede').innerHTML;
+  const solvedArr = () => [...Array(N).keys()];
+  const fresh = () => ({ b: scramble(), solved: false, hist: [] });
+
+  function scramble() {
+    let b = solvedArr(), h = HOLE, prev = -1;
+    for (let i = 0; i < 400 || isDone(b); i++) {
+      const hr = Math.floor(h / C), hc = h % C;
+      const opts = [];
+      if (hr > 0) opts.push(h - C); if (hr < R - 1) opts.push(h + C);
+      if (hc > 0) opts.push(h - 1); if (hc < C - 1) opts.push(h + 1);
+      const ok = opts.filter(p => p !== prev);
+      const p = ok[Math.floor(Math.random() * ok.length)];
+      [b[h], b[p]] = [b[p], b[h]]; prev = h; h = p;
+    }
+    return b;
+  }
+  const isDone = b => b.every((t, i) => t === i);
+  // Odd number of columns: a layout is solvable exactly when the tiles (ignoring the gap) have an even number of inversions.
+  const solvable = b => { const t = b.filter(x => x !== HOLE); let n = 0; for (let i = 0; i < t.length; i++) for (let j = i + 1; j < t.length; j++) if (t[i] > t[j]) n++; return n % 2 === 0; };
+  const valid = b => Array.isArray(b) && b.length === N && new Set(b).size === N && b.every(x => Number.isInteger(x) && x >= 0 && x < N) && solvable(b);
+
+  function render() {
+    st.b.forEach((t, pos) => {
+      const r = Math.floor(pos / C), c = pos % C;
+      tiles[t].style.transform = `translate(${c * 100}%, ${r * 100}%)`;
+      tiles[t].disabled = st.solved;
+    });
+    const inPlace = st.b.filter((t, i) => t === i).length;
+    $('inplace').textContent = inPlace;
+    $('pbar').style.width = (inPlace / N * 100) + '%';
+    board.classList.toggle('solved', st.solved);
+    document.body.classList.toggle('solved-page', st.solved);
+    $('title').textContent = st.solved ? 'File restored' : 'This file is fragmented';
+    $('lede').innerHTML = st.solved ? 'All 15 blocks of <strong>IMG_0417.RAW</strong> are back in order. The photograph is decrypted.' : LEDE;
+    $('undo').disabled = !st.hist.length || st.solved;
+  }
+
+  // slide the line of tiles between pos and the hole
+  function slideFrom(pos) {
+    const h = st.b.indexOf(HOLE);
+    const pr = Math.floor(pos / C), pc = pos % C, hr = Math.floor(h / C), hc = h % C;
+    if (pos === h || (pr !== hr && pc !== hc)) return false;
+    const step = pr === hr ? (pc > hc ? 1 : -1) : (pr > hr ? C : -C);
+    let cur = h;
+    while (cur !== pos) { const nx = cur + step; [st.b[cur], st.b[nx]] = [st.b[nx], st.b[cur]]; cur = nx; }
+    return true;
+  }
+  function move(pos, record = true) {
+    if (st.solved) return;
+    const before = st.b.indexOf(HOLE);
+    if (!slideFrom(pos)) return;
+    if (record) st.hist.push(before);
+    if (isDone(st.b)) st.solved = true;
+    render();
+  }
+  const clickTile = t => move(st.b.indexOf(t));
+
+  $('shuffle').addEventListener('click', () => { st = fresh(); render(); });
+  $('undo').addEventListener('click', () => {
+    if (!st.hist.length || st.solved) return;
+    const back = st.hist.pop(); slideFrom(back); render();
+  });
+
+  document.addEventListener('keydown', e => {
+    const map = { ArrowLeft: 1, ArrowRight: -1, ArrowUp: C, ArrowDown: -C };
+    if (!(e.key in map) || st.solved || $('puzzle').hidden) return;
+    const h = st.b.indexOf(HOLE), d = map[e.key], p = h + d;
+    if (p < 0 || p >= N) return;
+    if (Math.abs(d) === 1 && Math.floor(p / C) !== Math.floor(h / C)) return;
+    e.preventDefault(); move(p);
+  });
+
+  const start = d => {
+    st = (d && valid(d.b)) ? { hist: [], ...d } : fresh();
+    render();
+  };
+  window.claude?.hot?.snapshot?.(() => ({ ...st }));
+  window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? null);
+}
+</script>
+</body>
+</html>
