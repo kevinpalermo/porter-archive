@@ -4,144 +4,111 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Porter secure archive</title>
-<meta name="claude:search" content="A fictional photographer's password-protected photo drive showing one fragmented image file. After entering the password, the visitor rebuilds a photograph cut into a 3 by 5 grid by shifting whole rows and columns, which wrap around the edges. Dark vault interface with a darkroom red accent. Similar to Loopover or a Rubik's-style sliding row puzzle.">
+<meta name="claude:search" content="A fictional photographer's cloud photo drive showing one password-protected, fragmented image file. After entering the password, the visitor rebuilds a photograph cut into a 3 by 5 grid by shifting whole rows and columns, which wrap around the edges. Light file-storage interface. Similar to Loopover, a torus puzzle or an escape room prop.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#121315;--panel:#1b1d21;--line:#2b2e34;--ink:#eceae6;--mute:#9a9ca3;--red:#e2372b;--ok:#7fd1a8}
+:root{color-scheme:light;--bg:#f6f8fb;--card:#fff;--line:#dfe3e8;--ink:#1f2328;--mute:#5b626b;--blue:#1a5fd0;--sel:#d6e6fc;--red:#c9362b;--ok:#1b7a47}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
 button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 [hidden]{display:none!important}
-header{display:flex;align-items:center;gap:14px;padding:12px max(4vw,16px);border-bottom:1px solid var(--line);background:#0d0e10;flex-wrap:wrap}
-.logo{display:flex;align-items:center;gap:10px;font:700 18px Sora,sans-serif;letter-spacing:-.01em}
-.logo svg{flex:none}
-.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:4px 10px}
-.chip i{width:8px;height:8px;border-radius:50%;background:var(--ok);display:block}
-.who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px}
-.av{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,#e2372b,#6b1b16);display:grid;place-items:center;font:700 13px Sora,sans-serif}
-.who small{display:block;color:var(--mute);font-size:13px;line-height:1.2}
-main{padding:22px max(4vw,16px) 48px;max-width:1040px;margin:0 auto}
-.crumbs{font-size:14px;color:var(--mute);display:flex;gap:8px;flex-wrap:wrap}
-.crumbs b{color:var(--ink);font-weight:500}
-h1{font:700 clamp(30px,4.4vw,46px)/1.05 Sora,sans-serif;margin:10px 0 6px;letter-spacing:-.02em}
-.lede{color:var(--mute);margin:0 0 20px;max-width:62ch}
-.lede strong{color:#ffb3ab;font-weight:600}
-.frame{background:#08090a;border:1px solid var(--line);border-radius:14px;padding:clamp(8px,1.6vw,16px);box-shadow:0 30px 60px -30px #000}
-.shiftwrap{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;grid-template-rows:36px auto 36px;gap:6px}
+svg{flex:none}
+header{display:flex;align-items:center;gap:16px;padding:10px 20px}
+.logo{display:flex;align-items:center;gap:10px;font-size:21px;width:212px;flex:none;white-space:nowrap}
+.search{flex:1;max-width:680px;display:flex;align-items:center;gap:12px;background:#e8edf4;color:var(--mute);border-radius:24px;padding:11px 18px;font-size:16px;user-select:none}
+.who{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:14px;white-space:nowrap}
+.av{width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:500;font-size:14px}
+.app{flex:1;display:grid;grid-template-columns:232px minmax(0,1fr)}
+.side{padding:12px 14px 12px 12px;user-select:none}
+.side ul{list-style:none;margin:0;padding:0}
+.side li{display:flex;align-items:center;gap:14px;padding:7px 16px;border-radius:18px;font-size:14px}
+.side li.on{background:var(--sel);font-weight:500}
+main{background:var(--card);border-radius:16px 16px 0 0;margin-right:16px;padding:18px 24px 36px}
+.crumbs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:20px;color:var(--mute)}
+.crumbs b{color:var(--ink);font-weight:400}
+.meta{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding:12px 0 14px;margin-bottom:18px;font-size:14px;color:var(--mute)}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+#puzzle{max-width:940px;margin:0 auto}
+h1{font-weight:400;font-size:26px;line-height:1.2;margin:0 0 6px}
+.lede{color:var(--mute);margin:0 0 16px;max-width:68ch}
+.lede strong{color:var(--ink);font-weight:500}
+.frame{border:1px solid var(--line);border-radius:12px;background:#f1f4f8;padding:6px}
+.shiftwrap{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;grid-template-rows:36px auto 36px;gap:4px}
 .shiftwrap .board{grid-column:2;grid-row:2}
-.gut{display:flex;gap:0}
+.gut{display:flex}
 .gut.t{grid-column:2;grid-row:1}.gut.b{grid-column:2;grid-row:3}
 .gut.l{grid-column:1;grid-row:2;flex-direction:column}.gut.r{grid-column:3;grid-row:2;flex-direction:column}
-.arr{flex:1;display:grid;place-items:center;background:none;border:0;border-radius:8px;cursor:pointer;color:var(--mute);min-height:36px;min-width:36px;padding:0}
-.arr:hover{background:#1f2125;color:var(--ink)}
-.arr svg{width:18px;height:18px}
-.board{position:relative;width:100%;aspect-ratio:5/3;background:#111214;border-radius:6px;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none}
-.mode-shift .board{touch-action:none;cursor:grab}
-.tile{position:absolute;left:0;top:0;width:20%;height:33.3333%;padding:0;border:0;background-repeat:no-repeat;background-size:500% 300%;transition:transform .22s ease;box-shadow:inset 0 0 0 1px rgba(0,0,0,.55),inset 0 0 0 2px rgba(255,255,255,.08)}
-button.tile{cursor:pointer}
-button.tile:disabled{cursor:default}
-.tile .n{position:absolute;left:6px;top:4px;font:600 13px Inter,sans-serif;color:#fff;text-shadow:0 1px 3px #000;opacity:.9}
-.board.solved{background:var(--photo) 0 0/100% 100% no-repeat}
-.solved .tile,.solved .pivot{opacity:0;transition:opacity .8s;pointer-events:none}
-.scan{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);transition:opacity .6s;z-index:1}
-.solved .scan{opacity:0}
-.pivot{position:absolute;z-index:2;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:2px solid rgba(255,255,255,.85);background:rgba(18,19,21,.72);display:grid;place-items:center;cursor:pointer;padding:0;color:#fff}
-.pivot:hover{background:var(--red);border-color:var(--red)}
-.pivot svg{width:22px;height:22px}
-.win{display:none;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-top:14px;padding:12px 16px;border:1px solid #3c4a42;border-radius:10px;background:#16211b}
+.arr{flex:1;display:grid;place-items:center;background:none;border:0;border-radius:8px;cursor:pointer;color:var(--mute);padding:0}
+.arr:hover:not(:disabled){background:var(--sel);color:var(--ink)}
+.arr:disabled{opacity:.25;cursor:default}
+.arr svg{width:20px;height:20px}
+.board{position:relative;width:100%;aspect-ratio:5/3;background:#dde3ea;border-radius:6px;overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.tile{position:absolute;left:0;top:0;width:20%;height:33.3333%;background-repeat:no-repeat;background-size:500% 300%;transition:transform .22s ease;box-shadow:inset 0 0 0 1px rgba(255,255,255,.75)}
+.tile .n{position:absolute;left:6px;top:6px;font-weight:500;font-size:13px;line-height:1;color:var(--ink);background:rgba(255,255,255,.92);border-radius:4px;padding:4px 6px}
+.board.solved{background:var(--photo) 0 0/100% 100% no-repeat;cursor:default}
+.solved .tile{opacity:0;transition:opacity .8s;pointer-events:none}
+.win{display:none;align-items:center;flex-wrap:wrap;gap:4px 12px;margin-top:14px;padding:12px 16px;border-radius:10px;background:#e2f4e9}
 .solved-page .win{display:flex}
-.win b{font:700 18px Sora,sans-serif;color:var(--ok)}
-.win span{font-size:14px;color:var(--ink)}
-.ctrl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
-.btn{min-height:44px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-weight:500}
-.btn.pri{background:var(--red);border-color:var(--red);color:#fff}
-.btn:hover{filter:brightness(1.15)}
-.btn:disabled{opacity:.5;cursor:default;filter:none}
-.prog{margin-top:18px;font-size:13px;color:var(--mute)}
-.prog .bar{height:6px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}
-.prog .bar b{display:block;height:100%;background:var(--red);transition:width .2s}
-.solved-page .prog .bar b{background:var(--ok)}
-main .hint{font-size:14px;color:var(--mute);margin:12px 0 0;max-width:70ch}
-.lock{max-width:460px;margin:clamp(24px,8vh,90px) auto 0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px 24px;box-shadow:0 30px 60px -30px #000}
-.lock svg{display:block;margin-bottom:14px}
-.lock h1{font-size:clamp(28px,4vw,36px)}
-.lock p{color:var(--mute);margin:0 0 18px}
-.lock label{display:block;font-size:14px;font-weight:500;margin-bottom:6px}
-.lock .row{display:flex;gap:10px;flex-wrap:wrap}
-.lock input{flex:1 1 200px;min-height:46px;font:16px Inter,sans-serif;color:var(--ink);background:#0d0e10;border:1px solid var(--line);border-radius:9px;padding:0 14px}
-.lock input:focus{outline:2px solid var(--red);outline-offset:1px;border-color:transparent}
-.lock .err{color:#ff8a80;font-size:14px;margin:10px 0 0;min-height:1.4em}
-@media(max-width:760px){.who small{display:none}.pivot{width:36px;height:36px;margin:-18px 0 0 -18px}.pivot svg{width:18px;height:18px}.shiftwrap{grid-template-columns:30px minmax(0,1fr) 30px;grid-template-rows:30px auto 30px;gap:4px}}
-@media(prefers-reduced-motion:reduce){.tile,.scan{transition:none}}
+.win b{font-weight:500;color:var(--ok)}
+.lock{max-width:420px;margin:clamp(24px,9vh,96px) auto 0;text-align:center}
+.lock p{color:var(--mute);margin:0 0 22px}
+.lock label{display:block;text-align:left;font-size:14px;font-weight:500;margin-bottom:6px}
+.lock .row{display:flex;gap:10px}
+.lock input{flex:1;min-height:46px;font:16px Roboto,system-ui,sans-serif;color:var(--ink);background:#fff;border:1px solid #848b94;border-radius:8px;padding:0 14px}
+.btn{min-height:46px;padding:0 24px;border-radius:23px;border:0;background:var(--blue);color:#fff;cursor:pointer;font-weight:500}
+.btn:hover{background:#164fae}
+.btn:disabled{opacity:.6;cursor:default}
+.lock .err{color:var(--red);font-size:14px;margin:10px 0 0;min-height:1.5em;text-align:left}
+@media(max-width:860px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}main{margin:0 8px;padding:16px 14px 28px}.logo{width:auto}}
+@media(max-width:600px){header{padding:10px 14px}.search,.who span{display:none}.crumbs{font-size:17px}.shiftwrap{grid-template-columns:28px minmax(0,1fr) 28px;gap:2px}.frame{padding:4px}.tile .n{left:3px;top:3px;font-size:11px;padding:3px 4px}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="7" width="24" height="17" rx="3" fill="none" stroke="#e2372b" stroke-width="2"/><circle cx="14" cy="15.5" r="5" fill="none" stroke="#eceae6" stroke-width="2"/><rect x="9" y="3" width="10" height="5" rx="1.5" fill="#e2372b"/></svg>Porter Archive</div>
-  <span class="chip"><i></i>End-to-end encrypted</span>
-  <div class="who"><div><span>Patrick Porter</span><small>Owner · Photographer</small></div><div class="av">PP</div></div>
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="7" width="24" height="17" rx="4" fill="#c9362b"/><rect x="9" y="3.500" width="10" height="6" rx="2" fill="#c9362b"/><circle cx="14" cy="15.500" r="5" fill="none" stroke="#fff" stroke-width="2.200"/></svg>Porter Archive</div>
+  <div class="search" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.500" cy="10.500" r="6"/><path d="M15 15l5 5"/></svg>Search in archive</div>
+  <div class="who"><span>Patrick Porter</span><div class="av" aria-hidden="true">PP</div></div>
 </header>
-<main>
-  <form class="lock" id="lock" autocomplete="off">
-    <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2.5" fill="none" stroke="#e2372b" stroke-width="1.8"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="#eceae6" stroke-width="1.8"/><circle cx="12" cy="15.5" r="1.6" fill="#eceae6"/></svg>
-    <h1>This vault is locked</h1>
-    <p>Enter the password to open Patrick Porter's archive.</p>
-    <label for="pw">Password</label>
-    <div class="row">
-      <input type="password" id="pw" name="pw" autocapitalize="off" spellcheck="false" required>
-      <button class="btn pri" id="go">Unlock</button>
-    </div>
-    <p class="err" id="err" role="alert"></p>
-  </form>
-  <section id="puzzle" hidden>
-    <div class="crumbs">Vault <span>/</span> New York <span>/</span> <b>IMG_0417.RAW</b></div>
-    <h1 id="title">This file is fragmented</h1>
-    <p class="lede" id="lede"></p>
-    <div class="frame" id="frame">
-      <div class="board" id="board" role="group" aria-label="Puzzle, 3 rows by 5 columns"><div class="scan"></div></div>
-    </div>
-    <div class="win"><b>Decrypted</b><span id="winmsg">IMG_0417.RAW restored · access granted</span></div>
-    <div class="ctrl">
-      <button class="btn pri" id="shuffle">Scramble again</button>
-      <button class="btn" id="undo">Undo</button>
-    </div>
-    <div class="prog">Blocks in place: <span id="inplace">0</span> / 15<div class="bar"><b id="pbar"></b></div></div>
-    <p class="hint" id="hint"></p>
-  </section>
-</main>
+<div class="app">
+  <div class="side" aria-hidden="true"><ul><li class=on><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 14h18M7 16.6h.01"/></svg>My files</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.6-3.6 3.200-5.500 6.500-5.500s5.900 1.900 6.500 5.500M16 5.300a3.400 3.400 0 0 1 0 6.400M18.200 14.600c1.900.9 3 2.500 3.300 4.900"/></svg>Shared with me</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.500V12l3 2"/></svg>Recent</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.800l2.500 5.200 5.700.8-4.100 4 1 5.700-5.100-2.700-5.100 2.700 1-5.700-4.100-4 5.700-.8z"/></svg>Starred</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 6.500h15M9 6.500V4h6v2.500M6.500 6.500l1 13.500h9l1-13.500"/></svg>Trash</li></ul></div>
+  <main>
+    <div class="crumbs">My files <span>›</span> New York <span>›</span> <b>IMG_0417.RAW</b></div>
+    <div class="meta"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="4.500" width="17" height="15" rx="2"/><path d="M4 16.500l4.500-4.500 4 4 3-3 4.500 4.500"/><circle cx="15.500" cy="9" r="1.300"/></svg>Image</span><span>Owner: Patrick Porter</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/></svg>Password protected</span></div>
+    <form class="lock" id="lock" autocomplete="off">
+      <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/></svg>
+      <h1>This file is locked</h1>
+      <p>Enter the archive password to open it.</p>
+      <label for="pw">Password</label>
+      <div class="row">
+        <input type="password" id="pw" name="pw" autocapitalize="off" spellcheck="false" required>
+        <button class="btn" id="go">Open</button>
+      </div>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+    <section id="puzzle" hidden>
+      <h1 id="title">This file is fragmented</h1>
+      <p class="lede" id="lede"></p>
+      <div class="frame" id="frame">
+        <div class="board" id="board" role="group" aria-label="Photograph in 15 blocks, 3 rows by 5 columns"></div>
+      </div>
+      <div class="win" role="status"><b>Decrypted</b><span id="winmsg">IMG_0417.RAW restored · access granted</span></div>
+    </section>
+  </main>
+</div>
 
 <script>
 {
-  // Which puzzle this page plays: 'shift' (rows/columns wrap around), 'twiddle' (turn 2x2 groups), 'flip' (Lights Out style).
-  const MODE = 'shift';
-
   const R = 3, C = 5, N = R * C;
   const $ = id => document.getElementById(id);
   const board = $('board');
-  document.body.classList.add('mode-' + MODE);
 
-  const COPY = {
-    shift: {
-      lede: 'The archive stored <strong>IMG_0417.RAW</strong> in 15 encrypted blocks, and the rows and columns have been knocked out of line. Shift them back into place to rebuild the photograph and unlock it.',
-      hint: 'Drag a row left or right, or a column up or down. You can also use the arrows around the edge. A block pushed off one side comes back on the other.'
-    },
-    twiddle: {
-      lede: 'The archive stored <strong>IMG_0417.RAW</strong> in 15 encrypted blocks, and they have been turned out of order. Rotate them back into place to rebuild the photograph and unlock it.',
-      hint: 'Click a dial where four blocks meet to move those four one step clockwise. Right-click or Shift-click a dial to move them counterclockwise.'
-    },
-    flip: {
-      lede: 'The archive stored <strong>IMG_0417.RAW</strong> in 15 encrypted blocks, and some of them are corrupted and upside down. Set every block upright to rebuild the photograph and unlock it.',
-      hint: 'Click a block to flip it. Each click also flips the blocks directly above, below, left and right of it.'
-    }
-  }[MODE];
-  $('lede').innerHTML = COPY.lede;
-  $('hint').textContent = COPY.hint;
-  const LEDE = COPY.lede;
+  const LEDE = 'The archive stored <strong>IMG_0417.RAW</strong> in 15 encrypted blocks, and the rows and columns have been knocked out of line. Shift them back into place to rebuild the photograph and unlock it.';
 
-  // ---- Encrypted photo (same vault.bin as the live site) ----
+  // ---- Encrypted photo ----
   const VAULT = 'vault.bin?v=1', SZ = 400;
   const SLOT = [4,0,8,2,10,13,12,1,9,14,11,3,7,5,6];
   const FLIP = [1,2,1,1,3,2,2,3,3,3,3,1,3,1,2];
@@ -178,48 +145,29 @@ main .hint{font-size:14px;color:var(--mute);margin:12px 0 0;max-width:70ch}
   const tiles = [];
   for (let t = 0; t < N; t++) {
     const r = Math.floor(t / C), c = t % C;
-    const label = MONTHS[r] + ' ' + (c + 1);   // month = home row, day = home column
-    const el = document.createElement(MODE === 'flip' ? 'button' : 'div');
+    const label = MONTHS[r] + ' ' + (c + 1);
+    const el = document.createElement('div');
     el.className = 'tile';
     el.style.backgroundPosition = `${c * 25}% ${r * 50}%`;
     el.innerHTML = `<span class="n">${label}</span>`;
     el.setAttribute('aria-label', label);
-    if (MODE === 'flip') el.addEventListener('click', () => doMove(['f', st.b.indexOf(t)]));
     board.appendChild(el);
     tiles.push(el);
   }
 
-  // ---- Moves: ['r', row, d] shift row right by d; ['c', col, d] shift column down by d;
-  //      ['t', pivot, dir] turn a 2x2 group (dir 1 = clockwise); ['f', pos] flip a block and its neighbours ----
+  // ---- Moves: ['r', row, d] shifts a row right by d; ['c', col, d] shifts a column down by d. Both wrap around. ----
   const mod = (a, n) => ((a % n) + n) % n;
-  function apply(s, op) {
-    const [k, a, d] = op, b = s.b;
+  function apply(b, [k, a, d]) {
     if (k === 'r') { const row = b.slice(a * C, a * C + C); for (let c = 0; c < C; c++) b[a * C + mod(c + d, C)] = row[c]; }
-    else if (k === 'c') { const col = [0, 1, 2].map(r => b[r * C + a]); for (let r = 0; r < R; r++) b[mod(r + d, R) * C + a] = col[r]; }
-    else if (k === 't') {
-      const tl = Math.floor(a / 4) * C + (a % 4), q = [tl, tl + 1, tl + C + 1, tl + C];   // clockwise order
-      const v = q.map(p => b[p]);
-      q.forEach((p, i) => { b[p] = v[mod(i - d, 4)]; });
-    } else if (k === 'f') {
-      const r = Math.floor(a / C), c = a % C;
-      [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1]].forEach(([dr, dc]) => {
-        const rr = r + dr, cc = c + dc;
-        if (rr >= 0 && rr < R && cc >= 0 && cc < C) s.f[rr * C + cc] ^= 1;
-      });
-    }
+    else { const col = [0, 1, 2].map(r => b[r * C + a]); for (let r = 0; r < R; r++) b[mod(r + d, R) * C + a] = col[r]; }
   }
-  const inverse = ([k, a, d]) => k === 'f' ? [k, a] : [k, a, -d];
-  const isDone = s => s.b.every((t, i) => t === i) && s.f.every(x => !x);
-  const inPlace = s => s.b.filter((t, i) => t === i && !s.f[i]).length;
+  const inPlace = b => b.filter((t, i) => t === i).length;
   const rand = n => Math.floor(Math.random() * n);
-
   function scramble() {
     for (;;) {
-      const s = { b: [...Array(N).keys()], f: Array(N).fill(0) };
-      if (MODE === 'shift') for (let i = 0; i < 60; i++) apply(s, Math.random() < .5 ? ['r', rand(R), 1 + rand(C - 1)] : ['c', rand(C), 1 + rand(R - 1)]);
-      if (MODE === 'twiddle') for (let i = 0; i < 80; i++) apply(s, ['t', rand(8), 1]);
-      if (MODE === 'flip') for (let p = 0; p < N; p++) if (Math.random() < .5) apply(s, ['f', p]);
-      if (inPlace(s) <= (MODE === 'flip' ? 8 : 3)) return s;
+      const b = [...Array(N).keys()];
+      for (let i = 0; i < 60; i++) apply(b, Math.random() < .5 ? ['r', rand(R), 1 + rand(C - 1)] : ['c', rand(C), 1 + rand(R - 1)]);
+      if (inPlace(b) <= 3) return b;
     }
   }
 
@@ -232,40 +180,34 @@ main .hint{font-size:14px;color:var(--mute);margin:12px 0 0;max-width:70ch}
       // a block that wraps around the edge jumps instead of sliding across the board
       const wrap = prev != null && (Math.abs(prev % C - c) > 1 || Math.abs(Math.floor(prev / C) - r) > 1);
       if (wrap) el.style.transition = 'none';
-      el.style.transform = `translate(${c * 100}%, ${r * 100}%)` + (st.f[pos] ? ' rotate(180deg)' : '');
+      el.style.transform = `translate(${c * 100}%, ${r * 100}%)`;
       if (wrap) { void el.offsetWidth; el.style.transition = ''; }
       lastPos[t] = pos;
-      if (el.tagName === 'BUTTON') el.disabled = st.solved;
     });
-    const n = inPlace(st);
-    $('inplace').textContent = n;
-    $('pbar').style.width = (n / N * 100) + '%';
     board.classList.toggle('solved', st.solved);
     document.body.classList.toggle('solved-page', st.solved);
     $('title').textContent = st.solved ? 'File restored' : 'This file is fragmented';
     $('lede').innerHTML = st.solved ? 'All 15 blocks of <strong>IMG_0417.RAW</strong> are back in order. The photograph is decrypted.' : LEDE;
-    $('undo').disabled = !st.hist.length || st.solved;
-    document.querySelectorAll('.arr,.pivot').forEach(x => { x.disabled = st.solved; });
+    document.querySelectorAll('.arr').forEach(x => { x.disabled = st.solved; });
   }
   function doMove(op) {
     if (st.solved) return;
     if ((op[0] === 'r' && !mod(op[2], C)) || (op[0] === 'c' && !mod(op[2], R))) return;
-    apply(st, op); st.hist.push(op);
-    st.solved = isDone(st);
+    apply(st.b, op);
+    st.solved = inPlace(st.b) === N;
     render();
   }
 
-  // ---- Mode controls ----
+  // ---- Controls ----
   const ICON = {
     l: '<path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
     r: '<path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
     u: '<path d="M5 15l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
-    d: '<path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
-    cw: '<path d="M19 12a7 7 0 1 1-2.05-4.95" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M19 4v4.5h-4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+    d: '<path d="M5 9l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'
   };
   const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[k]}</svg>`;
 
-  if (MODE === 'shift') {
+  {
     const frame = $('frame');
     const wrap = document.createElement('div'); wrap.className = 'shiftwrap';
     frame.appendChild(wrap); wrap.appendChild(board);
@@ -295,27 +237,6 @@ main .hint{font-size:14px;color:var(--mute);margin:12px 0 0;max-width:70ch}
     board.addEventListener('pointercancel', () => { drag = null; });
   }
 
-  if (MODE === 'twiddle') {
-    for (let i = 0; i < 8; i++) {
-      const pr = Math.floor(i / 4), pc = i % 4;
-      const b = document.createElement('button');
-      b.className = 'pivot';
-      b.style.left = ((pc + 1) * 20) + '%';
-      b.style.top = ((pr + 1) * 100 / 3) + '%';
-      b.innerHTML = svg('cw');
-      b.setAttribute('aria-label', `Turn the four blocks around dial ${i + 1} clockwise`);
-      b.addEventListener('click', e => doMove(['t', i, e.shiftKey ? -1 : 1]));
-      b.addEventListener('contextmenu', e => { e.preventDefault(); doMove(['t', i, -1]); });
-      board.appendChild(b);
-    }
-  }
-
-  $('shuffle').addEventListener('click', () => { st = { ...scramble(), hist: [], solved: false }; lastPos.length = 0; render(); });
-  $('undo').addEventListener('click', () => {
-    if (!st.hist.length || st.solved) return;
-    apply(st, inverse(st.hist.pop())); render();
-  });
-
   // ---- Password screen ----
   $('lock').addEventListener('submit', async e => {
     e.preventDefault();
@@ -336,7 +257,7 @@ main .hint{font-size:14px;color:var(--mute);margin:12px 0 0;max-width:70ch}
   });
   $('pw').focus();
 
-  st = { ...scramble(), hist: [], solved: false };
+  st = { b: scramble(), solved: false };
   render();
 }
 </script>
