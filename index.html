@@ -33,8 +33,6 @@ main{background:var(--card);border-radius:16px 16px 0 0;margin-right:16px;paddin
 .meta span{display:inline-flex;align-items:center;gap:6px}
 #puzzle{max-width:940px;margin:0 auto}
 h1{font-weight:400;font-size:26px;line-height:1.2;margin:0 0 6px}
-.lede{color:var(--mute);margin:0 0 16px;max-width:68ch}
-.lede strong{color:var(--ink);font-weight:500}
 .frame{border:1px solid var(--line);border-radius:12px;background:#f1f4f8;padding:6px}
 .shiftwrap{display:grid;grid-template-columns:36px minmax(0,1fr) 36px;grid-template-rows:36px auto 36px;gap:4px}
 .shiftwrap .board{grid-column:2;grid-row:2}
@@ -76,7 +74,7 @@ h1{font-weight:400;font-size:26px;line-height:1.2;margin:0 0 6px}
 <div class="app">
   <div class="side" aria-hidden="true"><ul><li class=on><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 14h18M7 16.6h.01"/></svg>My files</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8.5" r="3.5"/><path d="M2.5 19.5c.6-3.6 3.200-5.500 6.500-5.500s5.900 1.900 6.500 5.500M16 5.300a3.400 3.400 0 0 1 0 6.400M18.200 14.600c1.900.9 3 2.500 3.300 4.900"/></svg>Shared with me</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.500V12l3 2"/></svg>Recent</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.800l2.500 5.200 5.700.8-4.100 4 1 5.700-5.100-2.700-5.100 2.700 1-5.700-4.100-4 5.700-.8z"/></svg>Starred</li><li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.500 6.500h15M9 6.500V4h6v2.500M6.500 6.500l1 13.500h9l1-13.500"/></svg>Trash</li></ul></div>
   <main>
-    <div class="crumbs">My files <span>›</span> New York <span>›</span> <b>IMG_0417.RAW</b></div>
+    <div class="crumbs">My files <span>›</span> New York <span>›</span> <b>arachnomanphotos.RAW</b></div>
     <div class="meta"><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="4.500" width="17" height="15" rx="2"/><path d="M4 16.500l4.500-4.500 4 4 3-3 4.500 4.500"/><circle cx="15.500" cy="9" r="1.300"/></svg>Image</span><span>Owner: Patrick Porter</span><span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/></svg>Password protected</span></div>
     <form class="lock" id="lock" autocomplete="off">
       <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.500" width="14" height="10" rx="2"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/></svg>
@@ -90,12 +88,10 @@ h1{font-weight:400;font-size:26px;line-height:1.2;margin:0 0 6px}
       <p class="err" id="err" role="alert"></p>
     </form>
     <section id="puzzle" hidden>
-      <h1 id="title">This file is fragmented</h1>
-      <p class="lede" id="lede"></p>
       <div class="frame" id="frame">
         <div class="board" id="board" role="group" aria-label="Photograph in 15 blocks, 3 rows by 5 columns"></div>
       </div>
-      <div class="win" role="status"><b>Decrypted</b><span id="winmsg">IMG_0417.RAW restored · access granted</span></div>
+      <div class="win" role="status"><b>Decrypted</b><span id="winmsg">arachnomanphotos.RAW restored · access granted</span></div>
     </section>
   </main>
 </div>
@@ -105,8 +101,6 @@ h1{font-weight:400;font-size:26px;line-height:1.2;margin:0 0 6px}
   const R = 3, C = 5, N = R * C;
   const $ = id => document.getElementById(id);
   const board = $('board');
-
-  const LEDE = 'The archive stored <strong>IMG_0417.RAW</strong> in 15 encrypted blocks, and the rows and columns have been knocked out of line. Shift them back into place to rebuild the photograph and unlock it.';
 
   // ---- Encrypted photo ----
   const VAULT = 'vault.bin?v=1', SZ = 400;
@@ -186,8 +180,6 @@ h1{font-weight:400;font-size:26px;line-height:1.2;margin:0 0 6px}
     });
     board.classList.toggle('solved', st.solved);
     document.body.classList.toggle('solved-page', st.solved);
-    $('title').textContent = st.solved ? 'File restored' : 'This file is fragmented';
-    $('lede').innerHTML = st.solved ? 'All 15 blocks of <strong>IMG_0417.RAW</strong> are back in order. The photograph is decrypted.' : LEDE;
     document.querySelectorAll('.arr').forEach(x => { x.disabled = st.solved; });
   }
   function doMove(op) {
